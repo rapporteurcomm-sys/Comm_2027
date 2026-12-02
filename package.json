@@ -1,0 +1,17 @@
+{
+  "name": "commeng-schedule",
+  "version": "1.0.0",
+  "description": "Teaching schedules - Communication Engineering 2026-2027",
+  "main": "main.js",
+  "author": "Communication Engineering Department",
+  "scripts": { "start": "electron .", "dist": "electron-builder --win --publish never" },
+  "build": {
+    "appId": "edu.commeng.schedule",
+    "productName": "CommEng Schedules",
+    "files": ["main.js", "www/**"],
+    "directories": { "output": "dist" },
+    "win": { "target": ["nsis", "portable"] }
+  },
+  "dependencies": { "@capacitor/core": "^6.0.0", "@capacitor/android": "^6.0.0" },
+  "devDependencies": { "electron": "^31.0.0", "electron-builder": "^24.13.3", "@capacitor/cli": "^6.0.0" }
+}

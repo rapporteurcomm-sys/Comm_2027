@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2a4a">
+<title>جداول التدريسيين · هندسة الاتصالات</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--pri:#0e7490;--th:#4f46e5;--thb:#eef2ff;--lab:#0d9488;--labb:#e8faf5;--ev:#f59e0b;--hd:linear-gradient(135deg,#0f2a4a,#0e5a78);--sh:0 4px 18px rgba(15,23,42,.07);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a101d;--card:#131c30;--ink:#e8edf6;--mut:#94a3b8;--line:#22304d;--pri:#38bdf8;--th:#818cf8;--thb:#1b2145;--lab:#2dd4bf;--labb:#0f2a2c;--sh:none}}
+:root[data-theme="dark"]{--bg:#0a101d;--card:#131c30;--ink:#e8edf6;--mut:#94a3b8;--line:#22304d;--pri:#38bdf8;--th:#818cf8;--thb:#1b2145;--lab:#2dd4bf;--labb:#0f2a2c;--sh:none}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal','Segoe UI',Tahoma,sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0f2a4a;z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--hd);color:#fff;padding:12px 14px 0;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.in{max-width:1180px;margin:auto}
+.top{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:22px}
+.top h1{margin:0;font-size:19px;font-weight:800}.top p{margin:0;font-size:12px;opacity:.75}
+.top>div{flex:1}
+.ib{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:11px;width:38px;height:38px;font-size:17px;cursor:pointer}
+.sr{margin:11px 0 8px;display:block;width:100%;border:0;border-radius:12px;padding:11px 14px;font:inherit;background:rgba(255,255,255,.95);color:#0f172a}
+.sr.off{display:none}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:1;border:0;background:none;color:#cfe3ee;font:inherit;font-weight:700;padding:10px 12px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
+nav button.on{color:#fff;border-color:#5eead4}
+main{max-width:1180px;margin:auto;padding:16px 14px 40px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:700}
+.chip.td{box-shadow:inset 0 -3px 0 var(--ev)}
+.sp{flex:1}
+h2{font-size:15px;margin:18px 0 10px;color:var(--mut);font-weight:700}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));align-items:start}
+.col h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between}.col h3 small{color:var(--mut);font-weight:500}
+.s{background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:9px;box-shadow:var(--sh);border-inline-start:5px solid var(--th);background-image:linear-gradient(var(--thb),var(--thb))}
+.s.lab{border-color:var(--lab);background-image:linear-gradient(var(--labb),var(--labb))}
+.s.ev{outline:1.5px dashed var(--ev);outline-offset:-1.5px}
+.s.now{box-shadow:0 0 0 2px var(--pri),var(--sh)}
+.tm{font-size:12.5px;color:var(--mut);display:flex;justify-content:space-between;gap:6px}
+.tm b{color:#fff;background:#e11d48;border-radius:6px;padding:0 7px;font-size:11px}
+.cn{font-weight:700;margin:2px 0 6px;font-size:14.5px;direction:ltr;text-align:right}
+.mt{display:flex;flex-wrap:wrap;gap:5px}.mt span{font-size:11.5px;background:rgba(100,116,139,.15);padding:1px 8px;border-radius:99px}
+.tc{background:var(--card);border-radius:16px;padding:14px;box-shadow:var(--sh);border:1px solid var(--line);cursor:pointer;text-align:start;font:inherit;color:inherit;width:100%}
+.tc:hover{border-color:var(--pri)}
+.tc b{display:block}.tc small{color:var(--mut);direction:ltr;display:block;text-align:right}
+.bar{display:flex;height:9px;border-radius:9px;overflow:hidden;background:var(--line);margin-top:9px}
+.bar i{display:block;height:100%}
+.c1{background:#4f46e5}.c2{background:#0d9488}.c3{background:#a5b4fc}.c4{background:#5eead4}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-bottom:12px}.lg i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-inline-end:5px;vertical-align:-1px}
+.kp{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:6px}
+.k{background:var(--card);border-radius:16px;padding:14px;box-shadow:var(--sh);border:1px solid var(--line)}
+.k b{font-size:28px;display:block;color:var(--pri)}.k span{color:var(--mut);font-size:13px}
+.sb{display:grid;grid-template-columns:150px 1fr 34px;gap:10px;align-items:center;padding:7px 4px;cursor:pointer;border-radius:10px;width:100%;border:0;background:none;font:inherit;color:inherit;text-align:start}
+.sb:hover{background:var(--card)}.sb .bar{margin:0}.sb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.nt{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--ev);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:14px}
+.empty{color:var(--mut);text-align:center;padding:30px}
+.hd{display:flex;gap:10px;align-items:center;margin-bottom:12px}.hd h2{margin:0;color:var(--ink);font-size:20px}
+@media (max-width:560px){.sb{grid-template-columns:100px 1fr 28px}}
+@media print{header,.row,.ib{display:none}body::before{display:none}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<div class="top"><div class="logo">📡</div><div><h1>جداول التدريسيين</h1><p>قسم هندسة الاتصالات · 2026–2027</p></div><button class="ib" id="th" title="المظهر">◐</button></div>
+<input class="sr" id="q" type="search" placeholder="ابحث عن تدريسي أو مادة أو مرحلة…">
+<nav id="nav"></nav></div></header>
+<main id="app"></main>
+<script>
+const D={"t":[["ا.د. محمد عبدالرحمن احمد صالح الحبار","أ.د. محمد عبدالرحمن","Prof. Mohamed"],["ا.م.د. صفوان حفيظ يونس علي البجاري","أ.م. د. صفوان","Asst. Prof. Safwan"],["ا.م. قصي هادي سلطان احمد الجواري","أ.م. قصي هادي","Asst. Prof. Qusay"],["ا.م.د محمود احمد محمود محمد الزبيدي","أ.م. د. محمود","Asst. Prof. Mahmod"],["م.د.. ادهم معن صالح اسماعيل العبيدي","م. د. أدهم","Dr. Adham"],["م.د. حنان حسام حامد يونس","م.د. حنان","Dr. Hanan"],["م.د. دينا رياض ابراهيم داؤد القس","م.د. دينا","Dr. Dina"],["م.د. عبيدة عبد الوهاب جاسم محمد","م.د. عبيدة","Dr. Ubaida"],["م.د. علي عبد المحسن سعدون حسين العبيدي","م.د. علي","Dr. Ali"],["م. اخلاص احمد بشير يحيى الحمداني","م. إخلاص","Mrs. Ekhlas"],["م.م. امنة نوفل اسماعيل عبدالباقي حمودات","م. م. امنة","Mrs. Amina"],["م. انس خالد عبدالله طلب اللهيبي","السيد أنس","Mr. Anas"],["أيك سالم عبدالله","السيدة أيك","Mrs. Ayk"],["م.م. ابراهيم محمد يونس عبدالفتاح الفرحة","السيد إبراهيم","Mr. Ibrahem"],["م.م. امين احمد امين طه الفزع","السيد أمين","Mr. Ameen"],["م.م. حنين رافد محمود","الآنسة حنين","Ms. Haneen"],["دلال منهل قادر","الآنسة دلال","Ms. Dalal"],["م.م. رنا رعد شاكرسعيد","السيدة رنا","Mrs. Rana"],["م.م رؤى موفق يونس","م.م. رؤى موفق","Ruaa M."],["م. زهراء زهير يحيى علي","الآنسة زهراء زهير","Ms. Zahraa Z."],["م.م. زهراء خالد احمد علي حسين","الآنسة زهراء خالد","Ms. Zahraa K."],["م.م. سارة خالد نذير","سارة خالد","Sarah K."],["م.م. سرى زينو ذنون يونس الصوفي","السيدة سرى","Mrs. Sura"],["م.م. سلوان نبيل محمود","السيد سلوان","Mr. Salwan"],["م.م. شذى محمد علي عبد الزبيدي","السيدة شذى","Mrs. Shatha"],["م.م. طارق عدنان نجم عبدالله النعيمي","السيد طارق","Mr. Tareq"],["عبدالله فارس","السيد عبد الله فارس","Mr. Abdulla F."],["م.م. ليث طلال فتاح سليمان الصفار","السيد ليث","Mr. Layth"],["محمد عبدالمنعم سرحان","السيد محمد عبدالمنعم","Mr. Mohamed"],["م.م. محمد رافع شكري","السيد محمد رافع","Mr. Mohamed R."],["م. محمد زهير محمد فوزي حسن الطائي","السيد محمد زهير","Mr. Mohamed Z."],["م.م. محمد فالح بدران","السيد محمد فالح","Mr. Mohamed F."],["م.م. محمد قصي فتحي حميدي","السيد محمد قصي","Mr. Mohamed Q."],["محمود زياد جياد","السيد محمود زياد","Mr. Mahmoud"],["م.م. مصطفى باسم جاسم","السيد مصطفى باسم","Mr. Mustafa"],["م.م. نور مظفر حامد","السيدة نور مظفر","Mrs. Noor"],["حلا سالم عبدالله","السيدة حلا سالم","Mrs. Hala"],["م.م. هالة مأمون رشاد","السيدة هالة مأمون","Mrs. Hala M."],["م.م. هبة سعد محمود شكري ال ملا يوسف","السيدة هبة سعد","Mrs. Hiba"],["م. وسن ممدوح عبد اللطيف التتنجي","السيدة وسن ممدوح","Mrs. Wasan"],["م.م شيروان خيرالدين","السيد شيروان خيرالدين","Mr.Shirwan"]],"c":["Numerical Analysis","Optical Communication","Communication and Microwaves Lab.","Antennas Engineering","Telephon Systems","Communication Systems and Antennas Lab.","Electrostatic Fields","Data Communication","DSP Lab.","Electronic I","Communication and Electronics Lab.","Digital Communication I","Communication Transmission Lines","Mechanical Engineering Principles","Engineering Drawing","Electric Circuits and Logic Lab.","Digital Techniques","Mathematics I","DSP and Microprocessor Lab.","Computer Skills and AI. II Lab.","Computer Programming II Lab.","Microprocessor Programming","Physics of Electronics","Secure Communication","Engineering Analysis I","Signals and Systems I","Signals and Systems Lab.","Microwave Engineering I","DC. Circuits Analysis","Probability and Statistics","Computer Skills and AI. II","Controler engineering","English 2","English 1","Computer Programming II","Mathematics of Engineering Transformations"],"l":["المرحلة الأولى · شعبة أ","المرحلة الأولى · شعبة ب","المرحلة الثانية","المرحلة الثالثة · سنوي","المرحلة الثالثة · شعبة أ","المرحلة الثالثة · شعبة ب","المرحلة الثالثة · شعبة ج (مسائي)","المرحلة الرابعة · شعبة أ","المرحلة الرابعة · شعبة ب","المرحلة الرابعة · مسائي"],"r":[[0,2,510,2,0,7,0,0],[0,2,750,2,0,8,0,0],[0,4,510,1,0,7,0,0],[0,4,690,1,0,8,0,0],[1,2,510,2,1,8,0,0],[1,2,630,2,1,7,0,0],[1,3,510,3,2,5,1,0],[1,3,690,3,2,4,1,0],[1,4,630,1,1,8,0,0],[1,4,690,1,1,7,0,0],[2,0,510,2,3,7,0,0],[2,0,750,2,3,8,0,0],[2,3,510,2,3,8,0,0],[2,3,750,2,3,7,0,0],[3,0,630,2,4,8,0,0],[3,0,750,2,4,7,0,0],[3,1,510,3,5,8,1,0],[3,1,690,3,5,7,1,0],[3,4,510,1,4,8,0,0],[3,4,570,1,4,7,0,0],[4,0,510,2,6,2,0,0],[4,1,510,3,5,8,1,0],[4,1,690,3,5,7,1,0],[4,2,630,2,6,2,0,0],[4,3,510,3,2,5,1,0],[4,3,690,3,2,4,1,0],[5,0,510,2,7,8,0,0],[5,0,630,2,7,7,0,0],[5,1,510,3,8,7,1,0],[5,1,690,3,8,8,1,0],[5,3,510,2,7,7,0,0],[5,3,630,2,7,8,0,0],[6,0,630,1,9,2,0,0],[6,0,690,3,10,2,1,0],[6,1,510,3,8,7,1,0],[6,1,690,3,8,8,1,0],[6,3,630,2,9,2,0,0],[7,0,510,2,11,4,0,0],[7,0,750,2,11,5,0,0],[7,3,510,3,2,5,1,0],[7,3,690,3,2,4,1,0],[7,4,510,2,11,5,0,0],[7,4,750,2,11,4,0,0],[8,0,690,3,10,2,1,0],[8,1,690,2,12,2,0,0],[8,2,750,2,12,2,0,0],[9,0,570,2,13,1,0,0],[9,0,690,2,13,0,0,0],[9,1,510,3,14,5,1,0],[9,1,690,3,14,4,1,0],[9,3,510,2,13,0,0,0],[9,3,750,2,13,1,0,0],[10,0,510,3,15,0,1,0],[10,0,690,3,15,1,1,0],[10,1,510,2,16,1,0,0],[10,1,750,2,16,0,0,0],[10,3,630,2,16,1,0,0],[10,3,750,2,16,0,0,0],[11,2,510,2,17,0,0,0],[11,2,630,2,17,1,0,0],[11,4,510,2,17,1,0,0],[11,4,630,2,17,0,0,0],[12,0,690,3,15,1,1,0],[12,1,510,3,14,5,1,0],[12,1,690,3,14,4,1,0],[12,2,510,3,18,5,1,0],[12,2,690,3,18,4,1,0],[12,3,570,2,19,4,1,0],[12,3,750,2,19,5,1,0],[12,4,510,2,20,2,1,0],[13,1,510,3,8,7,1,0],[13,1,690,3,8,8,1,0],[13,2,510,3,18,5,1,0],[13,2,690,3,18,4,1,0],[13,3,570,2,19,4,1,0],[13,3,750,2,19,5,1,0],[14,1,510,3,5,8,1,0],[14,1,690,3,5,7,1,0],[15,0,510,3,15,0,1,0],[15,0,690,3,15,1,1,0],[15,4,510,3,21,4,0,0],[15,4,690,3,21,5,0,0],[16,2,510,3,18,5,1,0],[16,2,690,3,18,4,1,0],[16,3,510,3,2,5,1,0],[16,3,690,3,2,4,1,0],[17,1,510,3,5,8,1,0],[17,1,690,3,5,7,1,0],[17,2,510,2,22,1,0,0],[17,2,630,3,22,0,0,0],[17,4,510,2,22,0,0,0],[17,4,630,3,22,1,0,0],[18,1,510,3,14,5,1,0],[18,1,690,3,14,4,1,0],[18,3,510,3,2,5,1,0],[18,3,690,3,2,4,1,0],[19,2,630,2,23,8,0,0],[19,2,750,2,23,7,0,0],[19,3,630,2,23,7,0,0],[19,3,750,2,23,8,0,0],[20,0,510,3,15,0,1,0],[20,0,690,3,15,1,1,0],[20,1,510,3,5,8,1,0],[20,1,690,3,5,7,1,0],[20,3,510,3,2,5,1,0],[20,3,690,3,2,4,1,0],[20,4,510,2,20,2,1,0],[21,2,510,3,18,5,1,0],[21,2,690,3,18,4,1,0],[21,3,510,3,2,5,1,0],[21,3,690,3,2,4,1,0],[22,1,510,3,5,8,1,0],[22,1,690,3,5,7,1,0],[22,2,510,2,24,2,0,0],[22,3,510,2,24,2,0,0],[23,1,510,3,5,8,1,0],[23,1,690,3,5,7,1,0],[23,3,510,3,2,5,1,0],[23,3,690,3,2,4,1,0],[24,1,510,3,8,7,1,0],[24,1,690,3,8,8,1,0],[24,3,750,2,25,2,0,0],[24,4,630,2,26,2,1,0],[24,4,750,1,25,2,0,0],[25,2,510,2,27,4,0,0],[25,2,690,2,27,5,0,0],[25,4,630,1,27,5,0,0],[25,4,690,1,27,4,0,0],[26,3,570,2,19,4,1,0],[26,3,750,2,19,5,1,0],[27,0,510,3,15,0,1,0],[27,0,690,3,15,1,1,0],[27,1,510,2,28,0,0,0],[27,1,630,2,28,1,0,0],[27,3,510,2,28,1,0,0],[27,3,630,2,28,0,0,0],[27,4,510,2,20,2,1,0],[28,0,690,3,15,1,1,0],[28,1,510,3,5,8,1,0],[28,1,690,3,5,7,1,0],[28,3,510,3,2,5,1,0],[28,3,690,3,2,4,1,0],[28,4,630,2,26,2,1,0],[29,0,510,3,15,0,1,0],[29,0,690,3,15,1,1,0],[29,4,630,2,26,2,1,0],[29,1,510,3,14,5,1,0],[29,1,690,3,14,4,1,0],[30,0,510,2,29,5,0,0],[30,0,630,2,29,4,0,0],[30,2,630,1,29,4,0,0],[30,2,810,1,29,5,0,0],[31,3,510,1,30,4,0,0],[31,3,570,2,19,4,1,0],[31,3,690,1,30,5,0,0],[31,3,750,2,19,5,1,0],[32,0,690,3,10,2,1,0],[33,0,510,3,15,0,1,0],[33,0,690,3,10,2,1,0],[33,1,510,3,8,7,1,0],[33,1,690,3,8,8,1,0],[33,3,510,3,2,5,1,0],[33,3,690,3,2,4,1,0],[34,0,690,3,10,2,1,0],[34,1,510,3,5,8,1,0],[34,1,690,3,5,7,1,0],[34,3,690,3,31,3,0,0],[35,0,630,2,32,5,0,0],[35,0,750,2,32,4,0,0],[35,1,630,2,33,0,0,0],[35,1,750,2,33,1,0,0],[36,0,510,3,15,0,1,0],[36,1,510,3,14,5,1,0],[36,1,690,3,14,4,1,0],[36,2,510,3,18,5,1,0],[36,2,690,3,18,4,1,0],[36,3,570,2,19,4,1,0],[36,3,750,2,19,5,1,0],[36,4,510,2,20,2,1,0],[37,1,510,3,14,5,1,0],[37,1,690,3,14,4,1,0],[37,3,570,2,19,4,1,0],[37,3,750,2,19,5,1,0],[38,1,510,3,34,2,0,0],[38,2,510,3,18,5,1,0],[38,2,690,3,18,4,1,0],[38,4,510,2,20,2,1,0],[38,4,630,2,26,2,1,0],[39,1,510,3,35,4,0,0],[39,1,690,3,35,5,0,0],[40,0,690,3,15,1,1,0],[40,0,510,3,15,0,1,0],[40,2,510,3,18,5,1,0],[40,2,690,3,18,4,1,0],[23,0,870,3,2,6,1,1],[32,0,870,3,2,6,1,1],[33,0,870,3,2,6,1,1],[30,0,1050,2,29,6,0,1],[30,0,1170,1,29,6,0,1],[39,1,870,2,35,6,0,1],[39,1,990,1,35,6,0,1],[9,1,1050,3,14,6,1,1],[28,1,1050,3,14,6,1,1],[15,2,870,2,21,6,0,1],[15,2,990,1,21,6,0,1],[13,2,1050,3,18,6,1,1],[31,2,1050,3,18,6,1,1],[7,3,870,2,11,6,0,1],[25,3,990,1,27,6,0,1],[31,3,1050,1,30,6,0,1],[31,3,1110,2,19,6,1,1],[13,3,1110,2,19,6,1,1],[35,4,870,2,32,6,0,1],[25,4,990,2,27,6,0,1],[7,4,1110,2,11,6,0,1],[0,0,870,2,0,9,0,1],[1,0,990,2,1,9,0,1],[2,0,1110,2,3,9,0,1],[23,1,870,3,5,9,1,1],[34,1,870,3,5,9,1,1],[28,1,870,3,5,9,1,1],[27,1,1050,3,8,9,1,1],[13,1,1050,3,8,9,1,1],[33,1,1050,3,8,9,1,1],[19,2,870,2,23,9,0,1],[3,2,990,2,4,9,0,1],[0,2,1110,1,0,9,0,1],[5,3,870,2,7,9,0,1],[19,3,990,2,23,9,0,1],[2,3,1110,2,3,9,0,1],[5,4,870,2,7,9,0,1],[3,4,990,1,4,9,0,1],[1,4,1050,1,1,9,0,1]],"n":["م.م. مصطفى باسم: مادة Controler engineering وردت يوم الاثنين في «التفاصيل_الكاملة» وتتعارض مع مختبره في نفس الوقت، وفي جدوله الفردي هي يوم الأربعاء — اعتُمد الأربعاء.","السيد شيروان خيرالدين: وقت «8:30 AM – 11:30 PM» يتعارض مع عدد الساعات (3) — اعتُمد الظهور بالتوقيت الصباحي (AM) كما في الجدول الفردي."]};
+const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
+const TABS=[['today','الجدول اليومي'],['teachers','التدريسيون'],['classes','المراحل'],['stats','النصاب والإحصاء']];
+const R=D.r.map(a=>({t:a[0],d:a[1],s:a[2],h:a[3],c:D.c[a[4]],l:a[5],y:a[6],e:a[7]}));
+const $=q=>document.querySelector(q),pad=n=>String(n).padStart(2,'0');
+const f=m=>((Math.floor(m/60)%12)||12)+':'+pad(m%60)+' '+(m>=720?'م':'ص');
+const rng=x=>f(x.s)+' – '+f(x.s+x.h*60);
+const g=new Date().getDay(),TD=g<=4?g:-1;
+const S={tab:'today',d:TD<0?0:TD,sh:0,q:'',t:null,l:D.l.length?0:0};
+const now=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
+const isNow=x=>x.d===TD&&now()>=x.s&&now()<x.s+x.h*60;
+const tot=D.t.map(()=>({m:[0,0],e:[0,0]}));R.forEach(x=>tot[x.t][x.e?'e':'m'][x.y]+=x.h);
+const sum=t=>tot[t].m[0]+tot[t].m[1]+tot[t].e[0]+tot[t].e[1];
+const shOk=x=>S.sh===0||(S.sh===1&&!x.e)||(S.sh===2&&x.e);
+const qOk=x=>{const q=S.q.trim().toLowerCase();if(!q)return true;const t=D.t[x.t];return (t.join(' ')+' '+x.c+' '+D.l[x.l]).toLowerCase().includes(q)};
+const card=(x,o={})=>`<div class="s ${x.y?'lab':''} ${x.e?'ev':''} ${isNow(x)?'now':''}"><div class="tm"><span>${rng(x)}</span>${isNow(x)?'<b>الآن</b>':''}</div><div class="cn">${x.c}</div><div class="mt"><span>${x.y?'مختبر':'نظري'}</span>${o.noL?'':`<span>${D.l[x.l]}</span>`}${o.noT?'':`<span>${D.t[x.t][1]}</span>`}${x.e?'<span>مسائي</span>':''}</div></div>`;
+const chips=(arr,on,act,mark)=>arr.map((n,i)=>`<button class="chip ${on===i?'on':''} ${mark===i?'td':''}" data-a="${act}" data-v="${i}">${n}</button>`).join('');
+const shift=()=>`<div class="row">${chips(['كل الدوام','صباحي','مسائي'],S.sh,'sh')}</div>`;
+const dayCols=(rows,o)=>`<div class="cols">${DAYS.map((n,d)=>{const a=rows.filter(x=>x.d===d&&shOk(x)).sort((p,q)=>p.s-q.s);return `<div class="col"><h3>${n}<small>${a.length||''}</small></h3>${a.map(x=>card(x,o)).join('')||'<div class="empty">—</div>'}</div>`}).join('')}</div>`;
+function vToday(){
+ const a=R.filter(x=>x.d===S.d&&shOk(x)&&qOk(x)).sort((p,q)=>p.s-q.s||p.t-q.t);
+ const gr={};a.forEach(x=>(gr[x.s]=gr[x.s]||[]).push(x));
+ return `<div class="row">${chips(DAYS,S.d,'d',TD)}</div>${shift()}`+(TD<0?'<div class="nt">اليوم عطلة نهاية الأسبوع — يُعرض يوم الأحد.</div>':'')+
+ (Object.keys(gr).map(k=>`<h2>${f(+k)} · ${gr[k].length} محاضرة</h2><div class="grid">${gr[k].map(x=>card(x)).join('')}</div>`).join('')||'<div class="empty">لا توجد محاضرات مطابقة.</div>');}
+function vTeachers(){
+ if(S.t!==null){const t=D.t[S.t],T=tot[S.t],rows=R.filter(x=>x.t===S.t);
+  return `<div class="row"><button class="chip" data-a="back">→ كل التدريسيين</button><span class="sp"></span><button class="chip" onclick="print()">🖨 طباعة</button></div>
+  <div class="hd"><div><h2>${t[0]}</h2><small style="color:var(--mut);direction:ltr;display:block">${t[2]}</small></div></div>
+  <div class="kp"><div class="k"><b>${sum(S.t)}</b><span>ساعة أسبوعياً</span></div><div class="k"><b>${T.m[0]+T.m[1]}</b><span>ساعات صباحي</span></div><div class="k"><b>${T.e[0]+T.e[1]}</b><span>ساعات مسائي</span></div><div class="k"><b>${T.m[0]+T.e[0]} / ${T.m[1]+T.e[1]}</b><span>نظري / مختبر</span></div></div>
+  <h2>الجدول الأسبوعي</h2>${shift()}${dayCols(rows,{noT:1})}`;}
+ const a=D.t.map((t,i)=>i).filter(i=>R.some(x=>x.t===i&&qOk(x))||!S.q.trim());
+ return `<div class="grid">${a.map(i=>{const t=D.t[i],T=tot[i],s=sum(i),w=v=>(v/24*100)+'%';
+ return `<button class="tc" data-a="t" data-v="${i}"><b>${t[1]}</b><small>${t[2]}</small><div class="bar"><i class="c1" style="width:${w(T.m[0])}"></i><i class="c2" style="width:${w(T.m[1])}"></i><i class="c3" style="width:${w(T.e[0])}"></i><i class="c4" style="width:${w(T.e[1])}"></i></div><small style="direction:rtl">${s} ساعة أسبوعياً</small></button>`}).join('')}</div>`+(a.length?'':'<div class="empty">لا نتائج.</div>');}
+function vClasses(){
+ const rows=R.filter(x=>x.l===S.l);
+ return `<div class="row">${chips(D.l,S.l,'l')}</div><div class="hd"><h2>${D.l[S.l]}</h2></div>${shift()}${dayCols(rows,{noL:1})}`;}
+function vStats(){
+ const ord=D.t.map((t,i)=>i).sort((a,b)=>sum(b)-sum(a)).filter(i=>!S.q.trim()||D.t[i].join(' ').toLowerCase().includes(S.q.trim().toLowerCase()));
+ const T=R.reduce((a,x)=>a+x.h,0),L=R.filter(x=>x.y).reduce((a,x)=>a+x.h,0),E=R.filter(x=>x.e).reduce((a,x)=>a+x.h,0);
+ return `<div class="kp"><div class="k"><b>${D.t.length}</b><span>تدريسي</span></div><div class="k"><b>${R.length}</b><span>محاضرة ومختبر</span></div><div class="k"><b>${T}</b><span>مجموع الساعات</span></div><div class="k"><b>${Math.round(L/T*100)}%</b><span>حصة المختبرات</span></div><div class="k"><b>${Math.round(E/T*100)}%</b><span>حصة المسائي</span></div></div>
+ <h2>النصاب الأسبوعي لكل تدريسي</h2><div class="lg"><span><i class="c1"></i>نظري صباحي</span><span><i class="c2"></i>مختبر صباحي</span><span><i class="c3"></i>نظري مسائي</span><span><i class="c4"></i>مختبر مسائي</span></div>
+ ${ord.map(i=>{const q=tot[i],w=v=>(v/26*100)+'%';return `<button class="sb" data-a="t" data-v="${i}"><span>${D.t[i][1]}</span><div class="bar"><i class="c1" style="width:${w(q.m[0])}"></i><i class="c2" style="width:${w(q.m[1])}"></i><i class="c3" style="width:${w(q.e[0])}"></i><i class="c4" style="width:${w(q.e[1])}"></i></div><b>${sum(i)}</b></button>`}).join('')}
+ ${D.n.length?'<h2>ملاحظات على بيانات الملف</h2>'+D.n.map(n=>`<div class="nt">${n}</div>`).join(''):''}`;}
+function render(){
+ $('#nav').innerHTML=TABS.map(([k,n])=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${n}</button>`).join('');
+ $('#q').classList.toggle('off',S.tab==='classes'||(S.tab==='teachers'&&S.t!==null));
+ $('#app').innerHTML={today:vToday,teachers:vTeachers,classes:vClasses,stats:vStats}[S.tab]();}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+ if(a==='tab'){S.tab=v;S.t=null;S.q='';$('#q').value=''}
+ else if(a==='d')S.d=+v;else if(a==='sh')S.sh=+v;else if(a==='l')S.l=+v;
+ else if(a==='t'){S.tab='teachers';S.t=+v;S.sh=0}else if(a==='back')S.t=null;
+ render();scrollTo(0,0)});
+$('#q').addEventListener('input',e=>{S.q=e.target.value;render()});
+const root=document.documentElement;
+try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+$('#th').onclick=()=>{const dk=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dk?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+render();setInterval(()=>{if(S.tab==='today'&&document.activeElement.id!=='q')render()},60000);
+</script>
+</body>
+</html>
